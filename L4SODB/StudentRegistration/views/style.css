@@ -558,62 +558,80 @@ footer {
 }
 
 .portal-sidebar {
-    width: 250px;
-    background-color: #1a1a1a;
+    width: 260px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
     color: white;
-    padding: 30px 20px;
+    padding: 28px 0;
     position: fixed;
     height: 100vh;
     left: 0;
     top: 0;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15);
 }
 
 .portal-sidebar h3 {
     color: rgb(0, 132, 255);
-    margin-bottom: 30px;
-    font-size: 1.4rem;
+    margin-bottom: 24px;
+    padding: 0 20px;
+    font-size: 1.25rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .sidebar-nav {
     list-style: none;
-    padding: 0;
+    padding: 0 12px;
     margin: 0;
 }
 
 .sidebar-nav li {
-    margin-bottom: 15px;
+    margin-bottom: 6px;
 }
 
 .sidebar-nav a {
-    color: #ccc;
+    color: #b0b0b0;
     display: block;
-    padding: 12px 15px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
     text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
 }
 
-.sidebar-nav a:hover{
-    background-color: rgb(0, 132, 255);
+.sidebar-nav a:hover {
+    background: rgba(0, 132, 255, 0.15);
+    color: rgb(0, 132, 255);
+}
+
+.sidebar-nav a.active {
+    background: rgba(0, 132, 255, 0.2);
     color: white;
+    font-weight: 600;
 }
 
 .portal-content {
-    margin-left: 250px;
+    margin-left: 260px;
     flex: 1;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .portal-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid #eee;
 }
 
 .portal-main {
-    padding: 40px;
+    flex: 1;
+    padding: 32px 40px 40px;
+    background: #f5f7fa;
 }
 
 .portal-main h1 {
@@ -834,40 +852,376 @@ footer {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Alerts and students table styles */
+/* Alerts */
 .alert {
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-bottom: 20px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 24px;
     font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
 }
 .alert.success {
-    background-color: #e6ffed;
+    background: linear-gradient(135deg, #e6ffed 0%, #d4f5dc 100%);
     color: #046a0f;
     border: 1px solid #b7f5c7;
 }
 .alert.error {
-    background-color: #ffe6e6;
+    background: linear-gradient(135deg, #ffe6e6 0%, #ffd4d4 100%);
     color: #a10f0f;
     border: 1px solid #f5b7b7;
+}
+
+/* Dashboard stats */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 132, 255, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 132, 255, 0.15);
+}
+.stat-icon {
+    font-size: 2.4rem;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 132, 255, 0.1);
+    border-radius: 12px;
+}
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+}
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Add student card (on portal) */
+.add-student-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8ecf0;
+}
+.add-student-title {
+    margin: 0 0 20px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+.add-student-form .add-student-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 16px;
+    align-items: end;
+}
+.add-student-form .form-group {
+    margin-bottom: 0;
+}
+.add-student-form .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+.add-student-form .form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+}
+.add-student-form .form-group input:focus {
+    outline: none;
+    border-color: rgb(0, 132, 255);
+    box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+}
+.add-student-form .form-group-submit {
+    align-self: end;
+}
+.btn-add-submit {
+    padding: 10px 24px;
+    background: rgb(0, 132, 255);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+.btn-add-submit:hover {
+    background: rgb(0, 110, 220);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 132, 255, 0.3);
+}
+
+/* Toolbar */
+.dashboard-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.search-box {
+    flex: 1;
+    min-width: 200px;
+}
+.search-box input {
+    width: 100%;
+    padding: 12px 18px 12px 44px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") no-repeat 14px center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-box input:focus {
+    outline: none;
+    border-color: rgb(0, 132, 255);
+    box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+}
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    background: rgb(0, 132, 255);
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+.btn-add:hover {
+    background: rgb(0, 110, 220);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 132, 255, 0.35);
+    color: white;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+/* Table section */
+.table-wrap {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eee;
+}
+.section-title {
+    margin: 0 0 0 0;
+    padding: 20px 24px 16px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 1px solid #eee;
 }
 .students-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
+    margin-top: 0;
     background: white;
-    border-radius: 8px;
-    overflow: hidden;
 }
 .students-table th,
 .students-table td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #eee;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
     text-align: left;
+    font-size: 0.95rem;
 }
-.students-table thead {
-    background: #f8f9fa;
+.students-table thead th {
+    background: #f8fafc;
     font-weight: 700;
+    color: #334155;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.students-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+.students-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+.students-table .th-actions {
+    width: 180px;
+    text-align: right;
+}
+.students-table .td-actions {
+    text-align: right;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.td-actions .form-delete {
+    display: inline;
+}
+.td-actions .btn-edit {
+    margin-right: 8px;
+}
+.btn-action {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: "Poppins", sans-serif;
+}
+.btn-action.btn-edit {
+    background: rgba(0, 132, 255, 0.12);
+    color: rgb(0, 132, 255);
+    margin-right: 8px;
+}
+.btn-action.btn-edit:hover {
+    background: rgba(0, 132, 255, 0.22);
+    color: rgb(0, 110, 220);
+}
+.btn-action.btn-delete {
+    background: rgba(220, 53, 69, 0.12);
+    color: #dc3545;
+}
+.btn-action.btn-delete:hover {
+    background: rgba(220, 53, 69, 0.22);
+    color: #b02a37;
+}
+.empty-state {
+    text-align: center;
+    padding: 60px 24px;
+    background: white;
+    border-radius: 14px;
+    border: 2px dashed #ddd;
+}
+.empty-icon {
+    font-size: 3rem;
+    margin: 0 0 16px;
+    opacity: 0.7;
+}
+.empty-text {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeIn 0.25s ease;
+}
+.modal-box {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.modal-title {
+    margin: 0 0 24px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+}
+.modal-box .form-group {
+    margin-bottom: 18px;
+}
+.modal-box .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.modal-box .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+}
+.modal-box .form-group input:focus {
+    outline: none;
+    border-color: rgb(0, 132, 255);
+    box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12);
+}
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+}
+.modal-actions .btn-primary,
+.modal-actions .btn-secondary {
+    padding: 10px 20px;
+    font-size: 0.9rem;
 }
 
 .dashboard-card h3 {
@@ -905,6 +1259,15 @@ footer {
     transform: translateY(-2px);
 }
 
+@media (max-width: 900px) {
+    .add-student-form .add-student-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+    .add-student-form .form-group-submit {
+        grid-column: span 2;
+    }
+}
+
 @media (max-width: 768px) {
     .portal-sidebar {
         width: 200px;
@@ -915,6 +1278,58 @@ footer {
     }
     
     .portal-main {
-        padding: 20px;
+        padding: 20px 16px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .add-student-form .add-student-fields {
+        grid-template-columns: 1fr;
+    }
+    .add-student-form .form-group-submit {
+        grid-column: 1;
+    }
+    .add-student-card {
+        padding: 18px;
+    }
+
+    .dashboard-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        min-width: 100%;
+    }
+
+    .table-wrap {
+        border-radius: 10px;
+        overflow-x: auto;
+    }
+
+    .students-table th,
+    .students-table td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+
+    .students-table .th-actions {
+        width: 140px;
+    }
+
+    .btn-action {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .modal-box {
+        padding: 24px;
+        margin: 16px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
     }
 }

@@ -14,7 +14,28 @@
         <div class="card">
             <h1>Author</h1>
             <div class="likes">
-                <p class="likes-text">Greetings — I'm a junior software developer who likes coding, drawing, astronomy and quantum mechanics. I'm knowledgeable in Vue, CSS, HTML & Python.</p>
+                <p class="likes-text">Greetings — I'm a junior software developer who likes coding, drawing, astronomy and quantum mechanics.</p>
+            </div>
+        </div>
+        <div class="skills-section">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">📜</div>
+                    <h3>Vue</h3>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🏗️</div>
+                    <h3>HTML</h3>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                </div>
             </div>
         </div>
     </header>

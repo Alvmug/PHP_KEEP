@@ -12,10 +12,9 @@
     <div class="portal-sidebar">
         <h3>Portal Menu</h3>
         <ul class="sidebar-nav">
-            <li><a href="portal.php" class="active">Dashboard</a></li>
-            <li><a href="add-user.php">Add new user</a></li>
-            <li><a href="register-student.php">Register new student</a></li>
-            <li><a href="logout.php">Logout</a></li>
+            <li><a href="portal.php">Dashboard</a></li>
+            <li><a href="portal.php" class="active">Register new student</a></li>
+            <li><a href="../controller/login.php">Logout</a></li>
         </ul>
     </div>
 
